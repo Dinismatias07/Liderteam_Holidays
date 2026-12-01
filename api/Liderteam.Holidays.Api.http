@@ -1,0 +1,6 @@
+@Liderteam.Holidays.Api_HostAddress = http://localhost:5222
+
+GET {{Liderteam.Holidays.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
