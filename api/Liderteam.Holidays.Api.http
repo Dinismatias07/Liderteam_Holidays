@@ -1,6 +1,8 @@
-@Liderteam.Holidays.Api_HostAddress = http://localhost:5222
+@Liderteam.Holidays.Api_HostAddress = http://localhost:5080
+@accessToken = {{$processEnv LIDERTEAM_API_ACCESS_TOKEN}}
 
-GET {{Liderteam.Holidays.Api_HostAddress}}/weatherforecast/
+GET {{Liderteam.Holidays.Api_HostAddress}}/api/me
+Authorization: Bearer {{accessToken}}
 Accept: application/json
 
 ###
