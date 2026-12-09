@@ -38,6 +38,12 @@ public class UtilizadorConfiguration
             .HasColumnType("date")
             .IsRequired();
 
+        entity.HasOne(e => e.Departamento)
+            .WithMany()
+            .HasForeignKey(e => e.DepartamentoId)
+            .OnDelete(DeleteBehavior.NoAction)
+            .HasConstraintName("FK_Utilizador_Departamento");
+
         entity.Property(e => e.Ativo)
             .HasColumnType("bit")
             .HasDefaultValue(true)

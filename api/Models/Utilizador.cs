@@ -12,6 +12,10 @@ public class Utilizador
 
     public byte Perfil { get; set; } = 1;
 
+    public int? DepartamentoId { get; set; }
+
+    public Departamento? Departamento { get; set; }
+
     public DateOnly DataAdmissao { get; set; }
 
     public bool Ativo { get; set; } = true;

@@ -15,6 +15,9 @@ public class HolidaysDbContext : DbContext
     public DbSet<Utilizador> Utilizadores
         => Set<Utilizador>();
 
+    public DbSet<Departamento> Departamentos
+        => Set<Departamento>();
+
     public DbSet<AtribuicaoResponsavel> AtribuicoesResponsavel
         => Set<AtribuicaoResponsavel>();
 

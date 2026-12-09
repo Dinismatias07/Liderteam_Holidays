@@ -1,5 +1,6 @@
 
 using Liderteam.Holidays.Api.Data;
+using Liderteam.Holidays.Api.Services;
 using Liderteam.Holidays.Api.Authorization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
@@ -12,6 +13,13 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Ativa o suporte para os nossos controllers.
 builder.Services.AddControllers();
+builder.Services.AddHttpClient<OpenHolidaysService>(cliente =>
+{
+    cliente.BaseAddress = new Uri("https://openholidaysapi.org/");
+    cliente.Timeout = TimeSpan.FromSeconds(5);
+});
+builder.Services.AddHttpClient("MicrosoftGraph", cliente => cliente.Timeout = TimeSpan.FromSeconds(10));
+builder.Services.AddScoped<EntraDirectoryService>();
 
 // Permite descobrir os endpoints da API.
 builder.Services.AddEndpointsApiExplorer();
@@ -113,6 +121,10 @@ if (app.Environment.IsDevelopment())
         options.OAuthClientId(builder.Configuration["Swagger:ClientId"]);
         options.OAuthScopes(swaggerScope);
         options.OAuthUsePkce();
+        options.OAuthAdditionalQueryStringParams(new Dictionary<string, string>
+        {
+            ["prompt"] = "select_account"
+        });
     });
 }
 
