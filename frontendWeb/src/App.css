@@ -445,3 +445,60 @@ textarea { resize: vertical; }
 }
 .review-balance span { color: var(--muted); font-size: 14px; }
 .history li, .notice .row-main { overflow-wrap: anywhere; }
+
+/* Microsoft login and session controls */
+.login-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at top right, #dceeff 0%, #f5f9fe 52%);
+}
+.login-card {
+  width: min(100%, 440px);
+  padding: 32px;
+  display: grid;
+  gap: 20px;
+}
+.login-brand { padding: 0; }
+.login-copy { display: grid; gap: 6px; }
+.login-copy h1 { font-size: 28px; }
+.login-copy p { color: var(--muted); }
+.login-notice {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--navy-surface);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--ink);
+}
+.login-notice code { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; }
+.microsoft-button {
+  width: 100%;
+  min-height: 46px;
+  gap: 10px;
+  font-size: 15px;
+}
+.microsoft-logo { width: 18px; height: 18px; flex: 0 0 auto; }
+.profile-area {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  display: grid;
+  gap: 12px;
+}
+.profile-area .profile { margin-top: 0; border-top: 0; padding-top: 0; }
+.profile-meta { min-width: 0; }
+.profile-meta strong, .profile-meta small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.logout-button { width: 100%; min-height: 36px; font-size: 13px; }
+.topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.topbar-logout { display: none; min-height: 36px; font-size: 13px; }
+@media (max-width: 760px) {
+  .profile-area { display: none; }
+  .topbar-logout { display: inline-flex; }
+}
