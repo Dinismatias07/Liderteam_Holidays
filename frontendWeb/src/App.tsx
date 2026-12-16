@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
+import { useAuth } from './auth/authContext'
 import PageHeader from './components/PageHeader'
 import useHolidayDemo from './hooks/useHolidayDemo'
 import AppLayout from './layouts/AppLayout'
@@ -7,6 +8,7 @@ import ApprovalsPage from './pages/ApprovalsPage'
 import BalancePage from './pages/BalancePage'
 import CalendarPage from './pages/CalendarPage'
 import DashboardPage from './pages/DashboardPage'
+import LoginPage from './pages/LoginPage'
 import MyRequestsPage from './pages/MyRequestsPage'
 import NewRequestPage from './pages/NewRequestPage'
 import NotificationsPage from './pages/NotificationsPage'
@@ -20,6 +22,7 @@ const route = () => window.location.hash.slice(1).split('?')[0] || 'inicio'
 const requestFilter = () => new URLSearchParams(window.location.hash.split('?')[1]).get('estado') ?? 'Todos'
 
 function App() {
+  const { account, isLoading, logout } = useAuth()
   const [page, setPage] = useState(route)
   const [profile, setProfile] = useState<Profile>('colaborador')
   const [filter, setFilter] = useState(requestFilter)
@@ -37,6 +40,10 @@ function App() {
     window.addEventListener('hashchange', navigate)
     return () => window.removeEventListener('hashchange', navigate)
   }, [setDecisionError])
+
+  if (isLoading || !account) {
+    return <LoginPage />
+  }
 
   const canView = (employeeId: string) => canViewEmployeeRequests(profile, employeeId, team)
   const canReview = profile === 'responsavel' || profile === 'admin'
@@ -95,7 +102,15 @@ function App() {
       />
   }
 
-  return <AppLayout page={page} profile={profile} unread={unread} onProfileChange={changeProfile}>
+  return <AppLayout
+    page={page}
+    profile={profile}
+    unread={unread}
+    userName={account.name || account.username}
+    userEmail={account.username}
+    onLogout={logout}
+    onProfileChange={changeProfile}
+  >
     {content || <PageHeader
       title="Página indisponível"
       description="Usa o menu para abrir uma página disponível neste perfil."
