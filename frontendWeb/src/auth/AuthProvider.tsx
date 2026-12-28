@@ -1,107 +1,82 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 import type { ReactNode } from 'react'
-import { InteractionRequiredAuthError } from '@azure/msal-browser'
-import type { AccountInfo } from '@azure/msal-browser'
+import { CacheLookupPolicy, InteractionRequiredAuthError } from '@azure/msal-browser'
 import { AuthContext } from './authContext'
-import { apiScopes, getMsalInstance, initializeMsal, isMsalConfigured, loginRequest } from './msalConfig'
+import { loginRequest, msalInstance } from './msalConfig'
 
-function formatAuthError(error: unknown): string {
-  if (error instanceof Error) {
-    return error.message
-  }
-  return 'Não foi possível concluir a autenticação com a Microsoft.'
+// Propriedades do componente
+type AuthProviderProps = {
+  children: ReactNode
 }
 
-export default function AuthProvider({ children }: { children: ReactNode }) {
-  const [account, setAccount] = useState<AccountInfo | null>(null)
-  const [isLoading, setIsLoading] = useState(isMsalConfigured)
-  const [error, setError] = useState('')
+export default function AuthProvider({ children }: AuthProviderProps) {
 
-  useEffect(() => {
-    if (!isMsalConfigured) {
-      return
-    }
-    let active = true
-    initializeMsal()
-      .then(resolved => {
-        if (!active) return
-        setAccount(resolved)
-        setIsLoading(false)
-      })
-      .catch(err => {
-        if (!active) return
-        setError(formatAuthError(err))
-        setIsLoading(false)
-      })
-    return () => {
-      active = false
-    }
-  }, [])
+  // Estado da autenticação
+  const [account, setAccount] = useState(() => msalInstance.getActiveAccount())
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
-  async function login() {
-    setError('')
-    if (!isMsalConfigured) {
-      setError('Falta configurar VITE_AZURE_CLIENT_ID no ficheiro .env.local.')
-      return
-    }
+  // Iniciar ou terminar sessão
+  async function redirect(action: 'login' | 'logout') {
+    if (isLoading) return
+
+    setIsLoading(true)
+    setError(null)
+
     try {
-      await initializeMsal()
-      await getMsalInstance().loginRedirect(loginRequest)
-    } catch (err) {
-      setError(formatAuthError(err))
+      if (action === 'login') {
+        await msalInstance.loginRedirect(loginRequest)
+      } else {
+        await msalInstance.logoutRedirect({ account })
+      }
+    } catch {
+      setAccount(msalInstance.getActiveAccount())
+
+      setError(action === 'login'
+        ? 'Não foi possível iniciar sessão.'
+        : 'Não foi possível concluir o fim de sessão.')
+    } finally {
+      setIsLoading(false)
     }
   }
 
-  async function logout() {
-    setError('')
-    if (!isMsalConfigured) {
-      setAccount(null)
-      return
-    }
-    try {
-      await initializeMsal()
-      const instance = getMsalInstance()
-      const current = instance.getActiveAccount() ?? account ?? undefined
-      await instance.logoutRedirect({ account: current })
-    } catch (err) {
-      setError(formatAuthError(err))
-    }
-  }
+  // Obter o token de acesso à API
+  const getAccessToken = useCallback(async () => {
+    if (!account) throw new Error('É necessário iniciar sessão.')
 
-  async function getAccessToken(): Promise<string> {
-    await initializeMsal()
-    const instance = getMsalInstance()
-    const current = instance.getActiveAccount() ?? account
-    if (!current) {
-      throw new Error('Sessão Microsoft não iniciada.')
-    }
+    setError(null)
+
     try {
-      const response = await instance.acquireTokenSilent({
-        account: current,
-        scopes: apiScopes,
+      const result = await msalInstance.acquireTokenSilent({
+        account,
+        scopes: loginRequest.scopes,
+        cacheLookupPolicy: CacheLookupPolicy.AccessTokenAndRefreshToken,
       })
-      return response.accessToken
+
+      return result.accessToken
+
     } catch (err) {
       if (err instanceof InteractionRequiredAuthError) {
-        await instance.acquireTokenRedirect({
-          account: current,
-          scopes: apiScopes,
-        })
-        return ''
+        msalInstance.setActiveAccount(null)
+        setAccount(null)
+        setError('Inicia sessão novamente para continuar.')
+      } else {
+        setError('Não foi possível obter o token de acesso.')
       }
+
       throw err
     }
-  }
+  }, [account])
 
+  // Disponibilizar a autenticação à aplicação
   return (
     <AuthContext.Provider
       value={{
         account,
         isLoading,
-        isConfigured: isMsalConfigured,
         error,
-        login,
-        logout,
+        login: () => redirect('login'),
+        logout: () => redirect('logout'),
         getAccessToken,
       }}
     >

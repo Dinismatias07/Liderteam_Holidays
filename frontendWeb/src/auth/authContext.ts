@@ -1,22 +1,26 @@
 import { createContext, useContext } from 'react'
 import type { AccountInfo } from '@azure/msal-browser'
 
+// Definir os dados e funções da autenticação
 export interface AuthContextValue {
   account: AccountInfo | null
   isLoading: boolean
-  isConfigured: boolean
-  error: string
+  error: string | null
   login: () => Promise<void>
   logout: () => Promise<void>
   getAccessToken: () => Promise<string>
 }
 
+// Criar o contexto de autenticação
 export const AuthContext = createContext<AuthContextValue | null>(null)
 
-export function useAuth(): AuthContextValue {
+// Permitir o acesso ao contexto de autenticação
+export function useAuth() {
   const context = useContext(AuthContext)
-  if (!context) {
-    throw new Error('useAuth deve ser utilizado dentro de AuthProvider.')
+
+  if (context === null) {
+    throw new Error('useAuth deve ser usado dentro de AuthProvider.')
   }
+
   return context
 }
