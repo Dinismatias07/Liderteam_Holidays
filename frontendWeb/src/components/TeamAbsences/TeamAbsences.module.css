@@ -1,0 +1,58 @@
+/* A linha com as ausências de hoje funciona como botão para abrir a semana. */
+.today {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.625rem, 1.15vw, 1rem);
+  margin-top: 1.125rem;
+  padding: 0;
+  width: 100%;
+  min-height: 2.75rem;
+  color: var(--color-navy);
+  border: none;
+  background: none;
+  font-size: clamp(0.875rem, 1.3vw, 1rem);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+/* Usamos uma letra mais pequena para a informação que acompanha os nomes. */
+.today small {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--color-muted);
+  font-size: 0.9em;
+}
+
+/* Mantemos os círculos com as iniciais na mesma linha. */
+.people { display: flex; flex: none; }
+.people span {
+  display: grid;
+  place-items: center;
+  width: clamp(1.75rem, 3.2vw, 2.5rem);
+  aspect-ratio: 1;
+  background: #e4f3f1;
+  color: #144248;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px white;
+  font-size: 0.75em;
+  font-weight: 680;
+}
+
+/* Sobrepomos ligeiramente os círculos para deixar mais espaço para os nomes. */
+.people span + span { margin-left: -0.5rem; }
+.people span:nth-child(2) { background: #fff0d6; color: #784b0a; }
+.people span:nth-child(3) { background: #e2ebf5; color: #294767; }
+
+/* A opção para ver a semana fica ao lado do resumo das ausências. */
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 0.875em;
+  color: var(--color-brand);
+  font-weight: 600;
+}
+
+.today:hover .more { text-decoration: underline; text-underline-offset: 0.2em; }

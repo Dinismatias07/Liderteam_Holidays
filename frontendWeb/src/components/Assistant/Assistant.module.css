@@ -1,0 +1,137 @@
+/* O cartão reúne o título, o exemplo e a explicação do assistente. */
+.card {
+  --focus-color: var(--color-brand);
+  display: grid;
+  min-width: 0;
+  gap: clamp(0.7rem, 1.16vw, 1rem);
+  padding: clamp(1rem, 1.92vw, 1.625rem);
+  border-radius: clamp(1rem, 1.8vw, 1.375rem);
+  box-shadow: 0 10px 26px #00263a1a;
+  color: var(--color-navy);
+  background: white;
+}
+
+/* Colocamos o ícone e o aviso de disponibilidade junto ao nome do assistente. */
+.label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #07595e;
+  font-size: clamp(0.75rem, 1.2vw, 0.875rem);
+  font-weight: 620;
+}
+
+.label svg { width: 1.28em; flex: none; }
+.label span {
+  margin-left: auto;
+  padding: 0.25rem 0.5rem;
+  color: #116461;
+  background: #e8f6f3;
+  font-size: 0.91em;
+  white-space: nowrap;
+  border-radius: 2rem;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: clamp(1rem, 1.8vw, 1.375rem);
+  letter-spacing: -0.035em;
+  font-weight: 670;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+
+.card p {
+  margin: -0.25rem 0 0;
+  color: #425d6d;
+  font-size: clamp(0.8125rem, 1.2vw, 0.9375rem);
+  line-height: 1.43;
+}
+
+/* Usamos uma grelha para alinhar os dias da semana nos exemplos. */
+.days, .matrix {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.25rem;
+  color: #425d6d;
+  text-align: center;
+  font-size: clamp(0.6875rem, 1.12vw, 0.8125rem);
+}
+
+.days span {
+  display: grid;
+  place-items: center;
+  background: #e8eff0;
+  height: clamp(2rem, 3.15vw, 2.5rem);
+  font-weight: 650;
+  border-radius: 0.4rem;
+}
+
+/* As cores distinguem o feriado, os dias sugeridos e o fim de semana. */
+.days span:nth-child(3) { background: #fbe2da; color: #993718; }
+.days span:nth-child(4), .days span:nth-child(5) { background: var(--color-brand); color: white; }
+.days span:nth-last-child(-n+2) { background: #d3efeb; color: #0e5958; }
+
+/* Cada linha representa um pedido ou uma equipa. As colunas representam os dias úteis. */
+.matrix {
+  grid-template-columns: auto repeat(5, minmax(0, 1fr));
+  align-items: center;
+}
+
+.matrix strong { color: var(--color-navy); font-weight: 600; margin-right: 0.4rem; }
+.matrix i { height: 1.05rem; border-radius: 0.3rem; background: #e8eff0; }
+/* Usamos uma cor por linha para facilitar a comparação dos períodos. */
+.matrix .amber { background: #ffdf98; }
+.matrix .sea { background: #76c1bb; }
+
+/* Os dois botões do assistente usam as mesmas cores. */
+.more, .floating {
+  background: var(--color-brand);
+  color: white;
+  border: none;
+}
+
+.more {
+  justify-self: start;
+  border-radius: 0.55rem;
+  padding: 0.65rem 0.875rem;
+  font-size: clamp(0.8125rem, 1.25vw, 0.9rem);
+  letter-spacing: -0.012em;
+  font-weight: 600;
+}
+
+/* Mantemos o botão do assistente no canto inferior direito ao percorrer a página. */
+.floating {
+  --focus-color: var(--color-brand);
+  display: grid;
+  place-items: center;
+  position: fixed;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  right: clamp(0.75rem, 1.6vw, 1.75rem);
+  width: clamp(3rem, 4.7vw, 3.625rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 6px 17px #062d463b;
+  z-index: 2;
+}
+
+.floating svg { width: 1.4rem; }
+.more:hover, .floating:hover { background: #095158; }
+
+/* Reduzimos o cartão nos ecrãs largos com pouca altura. */
+@media (min-width: 62rem) and (max-height: 52rem) {
+  .card { padding: 1.25rem; gap: 0.75rem; }
+  .card h2 { font-size: 1.1875rem; }
+  .card p { font-size: 0.875rem; }
+}
+
+@media (max-width: 24rem) {
+  .label { font-size: 0.7rem; gap: 0.3rem; }
+  .label span { padding-inline: 0.34rem; }
+}
+
+/* Aumentamos a área do botão para facilitar o toque. */
+@media (pointer: coarse) {
+  .more { min-height: 2.75rem; }
+}

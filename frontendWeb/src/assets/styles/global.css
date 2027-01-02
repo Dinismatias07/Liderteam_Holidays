@@ -1,0 +1,174 @@
+/* Guardamos aqui as cores e as medidas que as páginas do portal têm em comum. */
+:root {
+  --color-text: #102f41;
+  --color-muted: #516574;
+  --color-brand: #006e70;
+  --color-navy: #0c3549;
+  --color-border: #dce7e9;
+  --color-surface: #fff;
+  /* Estas medidas definem os cantos dos botões, as margens e a largura máxima do conteúdo. */
+  --radius-control: 0.625rem;
+  --page-gutter: clamp(1rem, 3.6vw, 3.5rem);
+  --page-width: 80rem;
+}
+
+/* Incluímos as margens internas e os contornos na largura e na altura dos elementos. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Definimos a letra, a cor do texto e o fundo branco da aplicação. */
+body {
+  margin: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Os botões usam a mesma letra do texto que os rodeia. */
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+}
+
+/* O contorno mostra que elemento está selecionado ao navegar com o teclado. */
+:focus-visible {
+  outline: 3px solid var(--focus-color, var(--color-brand));
+  outline-offset: 3px;
+}
+
+/* Centramos o conteúdo e alinhamos as páginas com a barra de navegação. */
+.container {
+  width: min(var(--page-width), 100% - 2 * var(--page-gutter));
+  margin-inline: auto;
+}
+
+/* A página inicial e o calendário usam as mesmas margens à volta do conteúdo. */
+.home,
+.calendar-page {
+  --page-gutter: clamp(1rem, 5vw, 5rem);
+  min-height: 100svh;
+  padding: clamp(0.5rem, 1.12vw, 1.25rem);
+  padding-bottom: 3rem;
+  letter-spacing: -0.014em;
+}
+
+/* Colocamos as próximas férias e a lista de pedidos lado a lado. */
+.home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4.7vw, 4.5rem);
+  margin-top: clamp(1.5rem, 2.5vw, 2.5rem);
+}
+
+/* Reduzimos o espaço vertical quando o ecrã é largo e tem pouca altura. */
+@media (min-width: 62rem) and (max-height: 52rem) {
+  .home { padding-bottom: 1.5rem; }
+  .home-grid { margin-top: 1.5rem; }
+}
+
+@media (max-width: 53rem) {
+  .home-grid { gap: 1.5rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+}
+
+/* No telemóvel, os pedidos passam para baixo do cartão das férias. */
+@media (max-width: 44rem) {
+  .home, .calendar-page { --page-gutter: 4.4vw; padding-bottom: 5.5rem; }
+  .home-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Os botões principais usam o mesmo tamanho mínimo e alinham o ícone com o texto. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.8125rem;
+  padding: 0.75rem 1.125rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: var(--color-navy);
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+.button:where(:enabled:not([aria-disabled="true"])):hover {
+  background: #0b5060;
+}
+
+/* Usamos esta versão do botão para ações secundárias, como voltar atrás. */
+.button.secondary {
+  background: transparent;
+  color: var(--color-brand);
+}
+
+.button.secondary:enabled:hover {
+  background: #edf7f6;
+}
+
+.button:disabled {
+  opacity: 0.7;
+}
+
+/* Destacamos as mensagens de erro para serem fáceis de identificar. */
+.alert {
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-control);
+  background: #fff1ed;
+  color: #97371e;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* Centramos as opções de tentar novamente e terminar sessão se o perfil não carregar. */
+.status-page {
+  display: grid;
+  place-content: center;
+  min-height: 100svh;
+  padding: var(--page-gutter);
+  text-align: center;
+}
+
+.status-page h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: -0.035em;
+}
+
+.status-page > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* A confirmação de um pedido aparece acima do conteúdo da página. */
+.home-notice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding: 0.375rem 1rem;
+  color: #075957;
+  background: #eaf8f5;
+  border-radius: var(--radius-control);
+  font-size: 0.9375rem;
+}
+
+/* Só usamos transições nos botões se o utilizador permitir movimento. */
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition: background-color 160ms ease;
+  }
+}

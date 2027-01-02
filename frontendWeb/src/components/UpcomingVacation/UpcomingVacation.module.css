@@ -1,0 +1,164 @@
+/* O tamanho dos elementos do bilhete depende da largura do próprio cartão. */
+.wallet {
+  --gold: #ffda8b;
+  --ice: #c6e4e6;
+  container-type: inline-size;
+  color: white;
+  line-height: 1.3;
+}
+
+/* Dividimos o cartão em duas partes, uma para as férias e outra para o talão. */
+.ticket {
+  /* A variável cut marca a divisão e hole define o tamanho dos recortes. */
+  --cut: 79.8%;
+  --hole: clamp(0.4375rem, 2.2cqi, 0.8rem);
+  display: grid;
+  grid-template-columns: var(--cut) minmax(0, 1fr);
+  width: 100%;
+  border: none;
+  border-radius: clamp(0.8125rem, 3.8cqi, 1.5rem);
+  overflow: hidden;
+  padding: 0;
+  background: #0b364a;
+  color: inherit;
+  text-align: left;
+  letter-spacing: inherit;
+  /* Criamos um recorte no topo e outro na base do bilhete. */
+  mask:
+    radial-gradient(circle at var(--cut) top, transparent var(--hole), black calc(var(--hole) + 1px)) top / 100% 51% no-repeat,
+    radial-gradient(circle at var(--cut) bottom, transparent var(--hole), black calc(var(--hole) + 1px)) bottom / 100% 51% no-repeat;
+}
+
+/* A parte principal do cartão mostra o título, as datas e o estado das férias. */
+.face {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: space-between;
+  gap: clamp(0.9375rem, 4.7cqi, 1.625rem);
+  padding: clamp(1.0625rem, 5.25cqi, 1.875rem) clamp(1rem, 5.5cqi, 2rem);
+}
+
+/* O mapa aparece por trás das datas com pouca opacidade para facilitar a leitura. */
+.face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../../assets/images/mapa-atlantico.svg") center / 100% 100% no-repeat;
+  opacity: 0.17;
+  mask-image: linear-gradient(108deg, black 4%, #0007 33%, #000b 57%, black 85%);
+}
+
+.heading,
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(0.9375rem, 4.06cqi, 1.4375rem);
+  line-height: 1.15;
+  font-weight: 640;
+  letter-spacing: -0.042em;
+  color: white;
+}
+
+.icon {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* O percurso liga a primeira e a última data das férias. */
+.route {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.4rem, 2.4cqi, 1rem);
+}
+
+.stop { display: grid; gap: 0.25rem; white-space: nowrap; }
+/* Alinhamos a data final à direita apenas quando existe mais de uma data. */
+.stop:last-child:not(:only-child) { text-align: right; }
+
+.date {
+  font-size: clamp(1.3125rem, 7.45cqi, 2.75rem);
+  line-height: 1.06;
+  font-weight: 650;
+  letter-spacing: -0.05em;
+}
+
+.weekday {
+  font-size: clamp(0.6875rem, 3.05cqi, 1rem);
+  font-weight: 460;
+  color: var(--ice);
+}
+
+/* A linha tracejada ocupa o espaço livre entre as duas datas. */
+.arc {
+  width: 100%;
+  height: auto;
+  color: var(--gold);
+  margin-bottom: clamp(0.6875rem, 3.5cqi, 1.25rem);
+}
+
+/* No rodapé mostramos os dias úteis e o estado de aprovação. */
+.footer {
+  color: var(--ice);
+  font-size: clamp(0.71875rem, 3.15cqi, 1rem);
+  font-weight: 600;
+}
+
+.approved {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  color: #b4f1d8;
+}
+
+/* O talão lateral contém o avião e o código de barras. */
+.stub {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: clamp(1.625rem, 7.6cqi, 2.625rem);
+  background: #0d4656;
+  color: var(--ice);
+}
+
+/* A linha picotada separa o talão das datas e termina junto aos recortes. */
+.stub::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--hole) + 3px) auto calc(var(--hole) + 3px) 0;
+  width: 1px;
+  background: repeating-linear-gradient(#c0e8e752 0 4px, transparent 4px 8px);
+}
+
+.plane { width: 39%; color: var(--gold); transform: rotate(-18deg); }
+.barcode { width: 57%; aspect-ratio: 48/26; }
+/* Ajustamos a altura do cartão enquanto não houver datas para apresentar. */
+.empty { color: var(--ice); font-size: clamp(0.8125rem, 2.94cqi, 1.0625rem); line-height: 1.42; }
+.empty .face { align-content: center; gap: 0.75rem; }
+.empty .stub { padding-block: clamp(0.9375rem, 3.5cqi, 1.375rem); }
+.empty button { background: none; padding: 0; border: 0; color: white; text-decoration: underline; --focus-color: white; }
+
+/* Reduzimos o espaço vertical quando o ecrã é largo e tem pouca altura. */
+@media (min-width: 62rem) and (max-height: 52rem) {
+  .face { padding-block: 1.375rem; gap: 1.125rem; }
+  .stub { padding-block: 2rem; }
+}
+

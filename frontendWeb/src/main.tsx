@@ -1,23 +1,27 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import './assets/styles/global.css'
 import App from './App'
+import LoginPage from './pages/LoginPage'
 
-// Criar a raiz da aplicação
+// O React vai apresentar a aplicação dentro do elemento "root" do index.html.
 const root = createRoot(document.getElementById('root')!)
 
-// Inicializar a aplicação
+// Esta função prepara a sessão Microsoft e inicia a aplicação.
 async function startApp() {
-  root.render(<p role="status">A verificar a sessão…</p>)
+  // Enquanto verificamos a sessão, mostramos a página de entrada com os botões de acesso ocultos.
+  root.render(<LoginPage status="checking" />)
 
   try {
-    // Inicializar a autenticação Microsoft
+    // O initializeMsal prepara a ligação à Microsoft e lê a resposta do início de sessão.
     const { initializeMsal } = await import('./auth/msalConfig')
     await initializeMsal()
 
-    // Carregar o fornecedor de autenticação
+    // Só carregamos o AuthProvider quando a MSAL já pode consultar a conta ativa.
     const { default: AuthProvider } = await import('./auth/AuthProvider')
 
-    // Apresentar a aplicação
+    // O StrictMode ajuda a detetar problemas durante o desenvolvimento.
+    // Dentro do AuthProvider, a App pode consultar a sessão através de useAuth().
     root.render(
       <StrictMode>
         <AuthProvider>
@@ -26,15 +30,10 @@ async function startApp() {
       </StrictMode>,
     )
   } catch {
-    // Tratar erros de inicialização
-    root.render(
-      <main>
-        <p role="alert">Não foi possível iniciar a autenticação.</p>
-        <a href="/">Tentar novamente</a>
-      </main>,
-    )
+    // Se a autenticação não arrancar, mostramos a opção de tentar novamente.
+    root.render(<LoginPage status="failed" />)
   }
 }
 
-// Arrancar a aplicação
+// Iniciamos a aplicação assim que o navegador carrega este ficheiro.
 void startApp()

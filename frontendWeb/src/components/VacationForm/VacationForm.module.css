@@ -1,0 +1,10 @@
+/* Os campos de início e fim das férias ocupam duas colunas da mesma largura. */
+.dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+/* No telemóvel, a data de fim passa para baixo da data de início. */
+@media (max-width: 27rem) {
+  .dates { grid-template-columns: minmax(0, 1fr); }
+}

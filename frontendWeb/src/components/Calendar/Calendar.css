@@ -1,0 +1,1259 @@
+/* Usamos a imagem da lagoa como fundo do cabeçalho do calendário. */
+.calendar-coast {
+  --focus-color: white;
+  color: white;
+  border-radius: clamp(1.25rem, 2.1vw, 2rem);
+  background:
+    linear-gradient(90deg, #002336c7, #0029394a 54%, transparent 90%),
+    linear-gradient(0deg, #00273e56, transparent 71%),
+    #055e6b url("../../assets/images/lagoa-header.webp") center 55% / cover no-repeat;
+}
+
+/* Alinhamos o título e o saldo com o botão de marcar férias. */
+.calendar-intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding-block: clamp(1.25rem, 2.1vw, 2rem) clamp(1.625rem, 2.75vw, 2.5rem);
+}
+.calendar-intro h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3.75vw, 3.75rem);
+  font-weight: 525;
+  letter-spacing: -0.06em;
+  line-height: 1.08;
+}
+.calendar-intro em {
+  position: relative;
+  display: inline-block;
+  color: #c1fff0;
+  font: italic 1.16em/1.065 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.052em;
+}
+.calendar-intro em::after {
+  content: "";
+  position: absolute;
+  inset: auto -0.025em -0.16em 0.01em;
+  height: 0.15em;
+  border-top: 0.075em solid #f2a72f;
+  border-radius: 68% 63% 0 0;
+  transform: rotate(-2.2deg);
+}
+.calendar-intro p, .calendar-intro .retry {
+  margin: 1rem 0 0;
+  font-size: clamp(0.9rem, 1.35vw, 1.0625rem);
+}
+.calendar-intro .retry { color: white; text-decoration: underline; background: none; border: 0; padding: 0; }
+.calendar-intro .button { background: white; color: var(--color-navy); font-size: 0.975rem; }
+.calendar-intro .button:enabled:hover { background: #e6fbf7; }
+/* Ajustamos o cabeçalho à largura do telemóvel. */
+@media (max-width: 44rem) {
+  .calendar-coast { background-position: center, center, 66% center; }
+  .calendar-intro h1 { font-size: clamp(1.65rem, 7.8vw, 2.5rem); }
+  .calendar-intro .button { font-size: 0.875rem; }
+}
+/* O nome coast permite ajustar a grelha ao espaço disponível dentro do calendário. */
+.calendar-board {
+  container: coast / inline-size;
+  color-scheme: light;
+  min-width: 0;
+  margin: clamp(2rem, 3vw, 2.625rem) 0 0;
+  padding: 0;
+  border: none;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 460;
+  line-height: 1.4;
+  /* Estas cores são usadas nos textos, nos pedidos e nos avisos do calendário. */
+  --ink: #0b3045;
+  --sea: var(--color-brand);
+  --deep: var(--color-navy);
+  --sub: #506878;
+  --line: #dfebeb;
+  --mint: #d4f1eb;
+  --peach: #ffebe5;
+  --rust: #a64028;
+  --ocean: #007775;
+  --amber: #ffdf95;
+  --pitch: 68px;
+}
+
+/* Os títulos e os parágrafos usam as mesmas cores e margens em todas as vistas. */
+.calendar-board :is(h1,h2,h3,p) { margin: 0; color: inherit; padding: 0; }
+.calendar-board :is(h1,h2,h3) { font-weight: 680; line-height: 1.2; letter-spacing: -.038em; }
+.calendar-board h2 { font-size: clamp(18px,2.1cqw,22px); }
+.calendar-board h3 { font-size: 15px; }
+.calendar-board small {
+  display: block;
+  color: var(--sub);
+  font-size: clamp(11px,1.22cqw,12.5px);
+  line-height: 1.42;
+  letter-spacing: -.006em;
+  font-weight: 450;
+}
+.calendar-board b { font-weight: 660; }
+/* Alinhamos os ícones e o texto no centro dos botões. */
+.calendar-board button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 580;
+  text-align: inherit;
+  letter-spacing: inherit;
+}
+.calendar-board button:disabled { cursor: default; }
+/* Definimos o tamanho dos ícones usados nos controlos do calendário. */
+.calendar-board .ico {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  flex: none;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.calendar-board :is(.between,.tools,.headActions,.legend,.ev,.mark,.legendKey) { display: flex; align-items: center; min-width: 0; }
+.calendar-board .between { justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.calendar-board .ava {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  font-weight: 690;
+  font-size: 11px;
+  border-radius: 50%;
+  background: #dfefed;
+  color: #0c5154;
+}
+.calendar-board :is(.primary,.secondary,.today,.arrow) {
+  min-height: 36px;
+  border-radius: 9px;
+  font-size: 13px;
+  padding: 8px 13px;
+  letter-spacing: -.016em;
+}
+/* Destacamos a ação principal e reduzimos o contraste quando o botão está desativado. */
+.calendar-board .primary { background: var(--sea); color: white; min-height: 40px; }
+.calendar-board .primary:hover { background: #075258; }
+.calendar-board .primary:disabled { opacity: .46; }
+.calendar-board .secondary { color: var(--sea); border: 1px solid #c0d6d7; }
+
+/* No mês, reservamos uma coluna para a grelha e outra para a agenda. */
+.calendar-board .layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(236px,31.5%); gap: 3cqw; align-items: start; }
+.calendar-board .layout > * { min-width: 0; }
+/* A barra reúne o período em consulta, as setas e os botões de mudança de vista. */
+.calendar-board .tools { flex-wrap: wrap; justify-content: space-between; gap: 10px 8px; margin-bottom: 16px; }
+.calendar-board .tools h2 { font-size: clamp(21px,2.65cqw,28px); font-weight: 680; letter-spacing: -.052em; line-height: 1.2; }
+.calendar-board .tools h2 span { font-weight: 430; color: #597080; letter-spacing: -.045em; }
+.calendar-board .headActions { flex-wrap: wrap; gap: 9px; }
+.calendar-board .headActions h2 { margin-right: 2px; color: var(--ink); font-weight: 660; }
+.calendar-board .arrow,.calendar-board .today {
+  min-height: 33px;
+  padding: 4px 11px;
+  background: white;
+  color: var(--ink);
+  border: 1px solid #d5e2e4;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.calendar-board .arrow { width: 33px; padding: 0; }
+.calendar-board :is(.arrow,.today,.secondary):enabled:hover { background: #edf6f5; }
+.calendar-board .arrow:disabled { opacity: .36; }
+/* Agrupamos os botões Semana, Mês e Ano e destacamos a vista ativa. */
+.calendar-board .seg { display: inline-flex; gap: 1px; align-items: center; border-radius: 10px; padding: 3px; background: #edf3f3; }
+.calendar-board .seg button { min-height: 29px; font-size: 12px; color: var(--sub); border-radius: 7px; padding: 5px 13px; min-width: 48px; }
+.calendar-board .seg button[aria-pressed=true] {
+  border: 0;
+  font-weight: 680;
+  background: var(--sea);
+  color: white;
+  box-shadow: 0 1px 3px #003b401a;
+}
+.calendar-board .seg button[aria-pressed=false]:hover { color: var(--sea); }
+/* Estas opções permitem alternar entre as férias pessoais e o calendário partilhado. */
+.calendar-board .scopes { display: flex; gap: 24px; border-bottom: 1px solid var(--line); margin: -11px 0 23px; }
+.calendar-board .scopes button {
+  gap: 7px;
+  font-size: 13px;
+  padding: 11px 0 12px;
+  color: var(--sub);
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap;
+}
+.calendar-board .scopes [aria-pressed=true] { color: var(--sea); border-color: var(--sea); font-weight: 680; }
+.calendar-board .scopes button:hover { color: var(--sea); }
+/* Cada coluna da grelha representa um dia da semana. */
+.calendar-board .weekGrid { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); font-variant-numeric: tabular-nums; }
+.calendar-board .dow {
+  display: grid;
+  place-items: center;
+  font-size: clamp(11px,1.27cqw,13px);
+  font-weight: 560;
+  color: var(--sub);
+  min-height: 36px;
+}
+
+/* Usamos um fundo diferente para identificar os fins de semana. */
+.calendar-board .weekGrid .rest { background: #f5f8f8; color: #667e8a; }
+.calendar-board .dow:nth-child(6) { border-top-left-radius: 11px; }
+.calendar-board .dow:nth-child(7) { border-top-right-radius: 11px; }
+/* Cada célula do mês tem espaço para o número do dia e os pedidos de férias. */
+.calendar-board .day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  isolation: isolate;
+  border-top: 1px solid #e8efef;
+  min-height: var(--pitch);
+  font-weight: 535;
+  font-size: clamp(14px,1.62cqw,17px);
+  line-height: 1.18;
+}
+.calendar-board .weekGrid .outside { color: #9eafb5; font-weight: 420; }
+.calendar-board .num {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  min-width: 2.22em;
+  height: 2.22em;
+  border-radius: 50%;
+  color: inherit;
+}
+.calendar-board :is(.ok,.wait,.pick) { --solid: var(--sea); --tint: var(--mint); --solidInk: white; --tintInk: #025755; }
+.calendar-board .wait { --solid: #ffda8b; --tint: #fff1cf; --solidInk: #573908; --tintInk: #6b490a; }
+.calendar-board .pick { --solid: var(--deep); --tint: #e1ecf5; --solidInk: white; --tintInk: var(--deep); }
+/* A legenda explica as cores que aparecem nos dias do calendário. */
+.calendar-board .legend { flex-wrap: wrap; color: var(--sub); margin-top: 15px; gap: 9px 19px; font-size: 12px; }
+.calendar-board .legendKey { gap: 6px; }
+.calendar-board .sw {
+  position: relative;
+  background: var(--solid);
+  display: grid;
+  place-items: center;
+  width: 13px;
+  height: 9px;
+  border-radius: 3px;
+}
+.calendar-board .sw.now { box-shadow: inset 0 0 0 1.6px var(--ink); width: 11px; height: 11px; border-radius: 50%; background: var(--ink); }
+.calendar-board .legendKey .ico { width: 15px; height: 15px; color: var(--sea); }
+
+/* Alinhamos o título da agenda com o ícone do calendário. */
+.calendar-board .asideHeading { min-height: 29px; margin-bottom: 4px; }
+.calendar-board .asideHeading h2 { font-size: clamp(17px,1.89cqw,21px); }
+.calendar-board .asideHeading .ico { color: var(--sea); width: 19px; height: 19px; }
+.calendar-board .ev {
+  width: 100%;
+  gap: 11px;
+  justify-content: flex-start;
+  background: white;
+  text-align: left;
+  min-height: 66px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.calendar-board .ev:last-child { border-bottom: none; }
+/* Deixamos espaço para o nome e as datas ao lado do estado do pedido. */
+.calendar-board .ev .copy { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.calendar-board .ev .copy b { font-size: clamp(13px,1.42cqw,14.5px); letter-spacing: -.02em; line-height: 1.25; font-weight: 635; }
+.calendar-board .ev small { margin-top: 3px; }
+.calendar-board button.ev:hover .copy b { color: var(--sea); }
+.calendar-board .mark {
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  background: var(--tint,#eff5f5);
+  color: var(--tintInk,var(--sea));
+  border-radius: 11px;
+}
+.calendar-board .mark.hol { background: var(--peach); color: var(--rust); }
+.calendar-board .mark .ico { width: 19px; height: 19px; }
+/* O painel lateral mostra os detalhes de um dia ou o formulário para pedir férias. */
+.calendar-board .section { display: grid; gap: 14px; min-width: 0; align-items: start; }
+.calendar-board .section p { color: var(--sub); font-size: 13px; line-height: 1.55; }
+.calendar-board .section .ev { min-height: 55px; gap: 8px; }
+.calendar-board .section .sectionHead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.calendar-board .sectionHead button { flex: none; width: 32px; height: 32px; border-radius: 50%; color: var(--sub); background: #f0f5f5; }
+.calendar-board .sectionHead button:hover { background: var(--mint); }
+.calendar-board .section .info {
+  display: grid;
+  gap: 4px;
+  line-height: 1.45;
+  border-radius: 12px;
+  background: #eef7f6;
+  color: #0a5455;
+  padding: 13px 15px;
+}
+/* Colocamos o nome de cada campo por cima da respetiva caixa de texto. */
+.calendar-board label { display: grid; gap: 4px; font-size: 12px; font-weight: 620; min-width: 0; }
+.calendar-board input {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 8px 9px;
+  border: 1px solid #c6d9db;
+  background: white;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 480;
+  color: var(--ink);
+  min-height: 40px;
+}
+.calendar-board .muted { color: var(--sub); font-size: 13px; }
+
+/* Na vista anual, mostramos os doze meses em grelhas mais pequenas. */
+.calendar-board .year { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px 2.8cqw; }
+.calendar-board .mini { display: block; width: 100%; text-align: left; border-top: 1px solid var(--line); padding-top: 10px; align-self: start; }
+.calendar-board .mini b { display: flex; justify-content: space-between; margin-bottom: 7px; font-size: 16px; letter-spacing: -.03em; }
+.calendar-board .mini b .ico { width: 15px; height: 15px; color: var(--sea); }
+.calendar-board .mini:hover b { color: var(--sea); }
+.calendar-board .miniGrid {
+  display: grid;
+  grid-template-columns: repeat(7,minmax(0,1fr));
+  font-size: clamp(11px,1.18cqw,12px);
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+  gap: 2px 0;
+}
+.calendar-board .miniGrid i { font-style: normal; padding: 5px 0; color: var(--sub); }
+.calendar-board .miniGrid span {
+  display: grid;
+  place-items: center;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--solid,transparent);
+  color: var(--solidInk,inherit);
+}
+.calendar-board .miniGrid .hol { background: var(--peach); color: var(--rust); }
+.calendar-board .miniGrid .noted { background: var(--mint); color: #045c5e; font-weight: 660; }
+/* Um contorno identifica o dia de hoje na vista anual. */
+.calendar-board .miniGrid .now { box-shadow: inset 0 0 0 1.5px var(--ink); background: var(--deep); color: white; border-radius: 11px; }
+.calendar-board .fields { display: grid; gap: 12px; min-width: 0; }
+.calendar-board .outside .num { box-shadow: none; }
+.calendar-board .weekGrid .day:nth-last-child(2) { border-bottom-left-radius: 11px; }
+.calendar-board .weekGrid .day:last-child { border-bottom-right-radius: 11px; }
+.calendar-board .sectionHead + .muted { margin-top: -9px; color: var(--sub); }
+.calendar-board .section :is(.primary,.secondary) { text-align: center; }
+.calendar-board .toAgenda { color: var(--sea); font-size: 12px; min-height: 28px; }
+.calendar-board .toAgenda:hover { text-decoration: underline; text-underline-offset: 3px; }
+.calendar-board .section small { overflow-wrap: anywhere; }
+
+/* Reduzimos o número de meses por linha quando o calendário tem menos espaço. */
+@container coast (max-width:870px) {
+  .calendar-board .ev { gap: 8px; }
+  .calendar-board .year { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .calendar-board .seg button { padding-inline: 10px; }
+}
+
+@container coast (max-width:735px) {
+  .calendar-board .asideHeading { margin: 0; }
+  .calendar-board .ev { min-height: 58px; gap: 12px; }
+  .calendar-board .day { min-height: 49px; }
+  .calendar-board .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+}
+
+@container coast (max-width:580px) {
+  .calendar-board .year { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px 3.2cqw; }
+  .calendar-board .tools { gap: 11px 6px; margin-bottom: 13px; }
+  .calendar-board .seg button { padding-inline: 9px; }
+  .calendar-board .scopes { gap: 17px; margin-bottom: 18px; }
+  .calendar-board .scopes button { font-size: 12px; gap: 5px; }
+  .calendar-board .legend { gap: 9px 13px; }
+  .calendar-board input { font-size: 16px; }
+}
+
+@container coast (max-width:440px) {
+  .calendar-board .headActions { gap: 4px; }
+  .calendar-board .headActions h2 { font-size: 19px; margin-right: 2px; }
+  .calendar-board .arrow { width: 28px; }
+  .calendar-board .today { padding: 4px 7px; }
+  .calendar-board .tools .seg button { padding-inline: 6px; }
+  .calendar-board .ev,.calendar-board .section,.calendar-board .asideHeading { padding-inline: 5px; }
+  .calendar-board .day { font-size: 13px; }
+  .calendar-board .scopes button { gap: 4px; }
+  .calendar-board .scopes { gap: 12px; }
+}
+
+/* Nos ecrãs táteis, reservamos mais espaço para tocar nos botões. */
+@media (pointer:coarse) {
+  .calendar-board :is(.secondary,.primary,.arrow,.today,.seg button,.sectionHead button) { min-height: 44px; }
+  .calendar-board :is(.arrow,.sectionHead button) { width: 44px; }
+}
+
+@container coast (max-width:380px) {
+  .calendar-board .fields { grid-template-columns: 1fr; }
+}
+
+/* Separamos os detalhes do dia e o formulário do resto do calendário com um contorno. */
+.calendar-board .layout>aside { padding: 0; border: none; }
+.calendar-board .layout .section { padding: clamp(14px,2cqw,22px); border: 1px solid #d5e5e5; border-radius: 17px; }
+.calendar-board .layout .section h2 { font-size: clamp(17px,1.96cqw,21px); }
+/* Colocamos o seletor de datas sobre o título para ser possível clicar no próprio título. */
+.calendar-board .monthTitle { position: relative; display: flex; align-items: center; gap: 6px; min-height: 34px; }
+.calendar-board .monthTitle select { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; font-size: 16px; }
+.calendar-board .monthTitle:focus-within { outline: 2px solid var(--sea); outline-offset: 3px; border-radius: 6px; }
+.calendar-board .monthTitle .ico { width: 16px; color: #3e6573; }
+.calendar-board .monthTitle:hover h2 { color: var(--sea); }
+/* Juntamos as setas que permitem avançar e recuar no calendário. */
+.calendar-board .arrows { display: flex; gap: 0; align-items: center; }
+.calendar-board .arrows button:first-child { border-radius: 9px 0 0 9px; }
+.calendar-board .arrows button:last-child { border-radius: 0 9px 9px 0; margin-left: -1px; }
+.calendar-board .arrow .ico { width: 15px; }
+
+/* Evitamos selecionar o texto ao arrastar o rato sobre os dias do mês. */
+.calendar-board .planner {
+  border-radius: 15px;
+  border: 1px solid #d9e7e7;
+  isolation: isolate;
+  overflow: hidden;
+  background: #fff;
+  user-select: none;
+  -webkit-user-select: none;
+  --stripe-y: 6px;
+  --stripe-h: 28px;
+}
+.calendar-board .planner .dow { min-height: 36px; font-size: 12px; color: #456371; background: #f8fbfb; font-weight: 600; }
+.calendar-board .planner .dow.rest { background: #f1f6f6; border-radius: 0; }
+.calendar-board .planner .day {
+  isolation: auto;
+  min-height: var(--pitch);
+  line-height: 1;
+  justify-content: flex-start;
+  gap: 4px;
+  padding-block: 6px;
+  box-shadow: inset 1px 0 #edf2f2;
+  border-top: 1px solid #e1ecec;
+  font-size: clamp(14px,1.5cqw,16px);
+  font-weight: 545;
+}
+.calendar-board .planner .day:nth-child(7n+1) { box-shadow: none; }
+.calendar-board .planner .day.rest { background: #f7f9f9; border-radius: 0; color: #627986; }
+/* Os dias dos meses vizinhos aparecem com menos destaque. */
+.calendar-board .planner .outside,.calendar-board .planner .outside.rest { color: #b0bec3; }
+.calendar-board .planner .num { min-width: 28px; height: 28px; font-size: inherit; position: relative; }
+/* O atributo aria-current identifica o dia de hoje, mesmo que outro dia esteja selecionado. */
+.calendar-board .planner .day[aria-current=date] { background: #f0f7fa; }
+.calendar-board .planner .day[aria-current=date] .num.now {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 20px;
+  padding: 0 9px;
+  background: #0a354a;
+  color: white;
+  font-size: 14px;
+  font-weight: 720;
+  box-shadow: 0 1px 3px #072e4321;
+}
+.calendar-board .todayWord { font-size: 11px; line-height: 1; font-weight: 580; letter-spacing: -.01em; color: #edfbff; }
+.calendar-board .planner .day[aria-current=date][aria-pressed=true] .num.now { box-shadow: 0 0 0 2px white,0 0 0 3px var(--ocean); }
+.calendar-board .planner .num.special { color: var(--rust); font-weight: 650; }
+.calendar-board .planner button.day:hover, .calendar-board .planner .day[aria-pressed=true] {
+  background: #edf8f6;
+}
+.calendar-board .planner .day:hover .num { box-shadow: none; }
+/* O contorno mostra em que dia estamos ao navegar com o teclado. */
+.calendar-board .planner button.day:focus-visible { z-index: 4; outline-offset: -3px; }
+.calendar-board .planner button.day { overflow: visible; }
+/* Ao arrastar o rato, mostramos os dias que vão ficar selecionados. */
+.calendar-board .planner .day.dragging { background: #e2f5f1; }
+.calendar-board .log button.linked .copy b { color: var(--sea); }
+.calendar-board .log button.linked { background: #f7fbfa; }
+.calendar-board .planner button.day[aria-pressed=true] .num { outline: none; box-shadow: 0 0 0 1.5px var(--sea); }
+/* A faixa mostra as férias, os feriados ou as datas que o utilizador está a escolher. */
+.calendar-board .ribbon {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  bottom: 7px;
+  left: 4px;
+  /* A variável len indica quantas células a faixa deve ocupar. */
+  width: calc(var(--len) * 100% - 8px);
+  min-height: 23px;
+  border-radius: 7px;
+  padding: 3px 1px;
+  gap: 5px;
+  font-size: clamp(11px,1.19cqw,12px);
+  white-space: nowrap;
+  letter-spacing: -.02em;
+  /* Os cliques passam pela faixa e chegam ao botão do dia correspondente. */
+  pointer-events: none;
+  line-height: 1.2;
+  font-weight: 620;
+  transition: filter .14s ease;
+}
+.calendar-board .ribbon .ico { height: 14px; width: 14px; stroke-width: 2; }
+/* Usamos as mesmas cores para os estados dos pedidos na grelha e na legenda. */
+.calendar-board .ribbon.ok,.calendar-board .sw.ok { background: var(--ocean); color: white; }
+.calendar-board .ribbon.wait,.calendar-board .sw.wait { background: var(--amber); color: #674607; }
+.calendar-board .ribbon.pick { background: var(--deep); color: white; }
+.calendar-board .ribbon.hol { color: #ab422e; background: #ffe7de; }
+.calendar-board .ribbon.hot { filter: brightness(.91); }
+.calendar-board .ribbon.one { gap: 3px; font-size: 11px; }
+.calendar-board .ribbon.one .ico { width: 12px; height: 12px; }
+.calendar-board .ribbon.one.wait .ico { display: none; }
+.calendar-board .sw.hol { background: #ffccb9; }
+
+/* Cada linha da agenda reúne as datas do pedido e o respetivo estado. */
+.calendar-board .log .ev { min-height: 57px; gap: clamp(7px,.92cqw,10px); padding-block: 8px; }
+.calendar-board .log .ev:hover { background: #f7fbfa; }
+.calendar-board .log .ev .copy b { font-size: clamp(13px,1.36cqw,14px); font-weight: 640; }
+.calendar-board .log .ev .copy small { margin-top: 2px; }
+.calendar-board .stamp {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: none;
+  gap: 1px;
+  width: 40px;
+  height: 42px;
+  border-radius: 10px;
+  line-height: 1.12;
+  background: var(--tint);
+  color: var(--tintInk);
+}
+.calendar-board .stamp b { font-size: 17px; font-weight: 660; letter-spacing: -.052em; }
+.calendar-board .stamp span { font-size: 11px; font-weight: 580; }
+.calendar-board .log .ev .ava { width: 33px; height: 33px; font-size: 11px; background: #edf3f5; color: #345567; }
+/* O resumo mostra o saldo atual, os dias pedidos e os dias que ficam por marcar. */
+.calendar-board .section .recap { display: grid; gap: 11px; padding: 0 0 3px; }
+.calendar-board .section .recap .between { gap: 4px; font-size: 12.5px; color: #486270; }
+.calendar-board .section .recap b { color: #0b3045; font-weight: 660; }
+.calendar-board .section .recap .remain { border-top: 1px solid var(--line); padding-top: 12px; }
+.calendar-board .recap .remain b { color: var(--sea); font-size: 17px; }
+.calendar-board .section .bookNote {
+  background: #edf8f6;
+  color: #065d5b;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+  line-height: 1.38;
+  border-radius: 10px;
+  padding: 11px 12px;
+}
+.calendar-board .section .bookNote .ico { width: 22px; height: 22px; }
+/* Abaixo da grelha, mostramos a indicação do próximo passo e a opção de cancelar. */
+.calendar-board .guide { display: flex; align-items: center; gap: 7px; color: var(--sea); font-size: 12px; font-weight: 560; }
+.calendar-board .guide .cancel { margin-left: auto; text-decoration: underline; text-underline-offset: 2px; }
+.calendar-board .layout .guide { margin-top: 14px; }
+.calendar-board .guide .ico { flex: none; }
+.calendar-board .section .fields input { border-radius: 9px; padding: 9px 11px; background: #fff; }
+.calendar-board .section .fields label { font-size: 12px; color: #435e6c; gap: 6px; }
+/* O contorno indica qual das datas falta escolher. */
+.calendar-board .section .fields label.active input { border-color: var(--sea); box-shadow: 0 0 0 2px #e2f5ef; }
+.calendar-board .section .primary { min-height: 43px; gap: 8px; }
+
+/* Só animamos a abertura do painel quando o utilizador permite movimento. */
+@media (prefers-reduced-motion:no-preference) {
+  .calendar-board .layout .section { animation: calendarAside .17s ease-out; }
+
+@keyframes calendarAside {
+  from { opacity: .42; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
+}
+.calendar-board .year .mini.active { border-top-color: var(--sea); }
+.calendar-board .year .mini.active b { color: var(--sea); }
+.calendar-board .empty { display: grid; gap: 14px; padding-top: 10px; }
+
+@container coast (max-width:925px) {
+  .calendar-board .ribbon.one .ico { display: none; }
+  .calendar-board .layout { gap: 2.5cqw; }
+  .calendar-board .seg button { padding-inline: 10px; }
+}
+
+@container coast (max-width:825px) {
+  .calendar-board .headActions { gap: 6px; }
+  .calendar-board .layout .tools h2 { font-size: 21px; }
+  .calendar-board .legend { gap: 9px 13px; font-size: 11.5px; }
+}
+
+@container coast (max-width:735px) {
+  .calendar-board .layout { grid-template-columns: minmax(0,1fr); gap: 22px; }
+  .calendar-board .layout .section { padding: 17px; }
+  .calendar-board .planner .day { min-height: 62px; }
+}
+
+@container coast (max-width:580px) {
+  .calendar-board .planner .day { min-height: 58px; padding: 4px 0; }
+  .calendar-board .planner .num { height: 26px; min-width: 26px; font-size: 14px; }
+  .calendar-board .ribbon { bottom: 5px; min-height: 21px; gap: 4px; left: 2px; width: calc(var(--len) * 100% - 4px); }
+  .calendar-board .planner .ribbon.one .ico { display: block; width: 14px; height: 14px; }
+  .calendar-board .ribbon.one span,.calendar-board .ext { display: none; }
+}
+
+@container coast (max-width:450px) {
+  .calendar-board .headActions { gap: 4px; }
+  .calendar-board .monthTitle { gap: 1px; }
+  .calendar-board .layout .tools h2 { font-size: 19px; }
+  .calendar-board .seg button { padding-inline: 7px; }
+  .calendar-board .planner .dow { font-size: 11px; }
+  .calendar-board .legend { gap: 7px 12px; }
+}
+
+@media (pointer:coarse) {
+  .calendar-board .monthTitle { min-height: 44px; }
+}
+
+/* Os totais da agenda identificam os pedidos aprovados e os pendentes do mês. */
+.calendar-board .log .asideHeading { min-height: 36px; margin-bottom: 3px; }
+.calendar-board .agendaTotals {
+  display: flex;
+  align-items: center;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  padding: 4px 0 13px;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(12px,1.32cqw,13px);
+  line-height: 1.3;
+  font-weight: 555;
+  font-variant-numeric: tabular-nums;
+}
+.calendar-board .agendaTotals>span { display: inline-flex; align-items: center; gap: 5px; color: #00665d; }
+.calendar-board .agendaTotals .pendingTotal { color: #875408; }
+.calendar-board .agendaTotals .approvedTotal+.pendingTotal:before {
+  content: "";
+  height: 14px;
+  width: 1px;
+  background: #d6e5e5;
+  margin-right: 7px;
+}
+.calendar-board .agendaTotals b { font-weight: 710; }
+.calendar-board .agendaTotals .ico { height: 16px; width: 16px; stroke-width: 2.1; }
+.calendar-board .agendaTotals .pendingTotal .ico { color: #ab6900; }
+/* Ao apontar para um pedido na agenda, destacamos todos os dias do período. */
+.calendar-board .planner .day.period {
+  --range-fill: #c9eee6;
+  --range-ink: #065958;
+  --range-end: var(--ocean);
+  --range-text: white;
+  color: var(--range-ink);
+  font-weight: 655;
+}
+/* Se o pedido estiver pendente, usamos a cor amarela em todo o intervalo. */
+.calendar-board .planner .day.period.pendingPeriod { --range-fill: #ffedc2; --range-ink: #714203; --range-end: #f8bf56; --range-text: #4f3101; }
+.calendar-board .planner .day.period:before {
+  content: "";
+  position: absolute;
+  top: var(--stripe-y);
+  height: var(--stripe-h);
+  left: -1px;
+  right: -1px;
+  background: var(--range-fill);
+  pointer-events: none;
+}
+/* O destaque começa e termina no centro do primeiro e do último dia. */
+.calendar-board .planner .day.period.firstDay:before { left: 50%; }
+.calendar-board .planner .day.period.lastDay:before { right: 50%; }
+.calendar-board .planner .day.period .num { z-index: 1; }
+.calendar-board .planner .day.period:is(.firstDay,.lastDay) .num:not(.now) {
+  background: var(--range-end);
+  color: var(--range-text);
+  font-weight: 720;
+}
+.calendar-board .planner .day.period:not(.pendingPeriod) .staffNums>span:not(.awaiting) { background: var(--ocean); color: white; }
+.calendar-board .planner .day.period.pendingPeriod .staffNums>.awaiting { background: var(--range-end); color: var(--range-text); }
+/* A linha da agenda usa a mesma cor do pedido destacado na grelha. */
+.calendar-board .log .ev.linked { border-radius: 9px; }
+.calendar-board .log .ev.linked[data-status="ok"] { background: #e8f7f3; }
+.calendar-board .log .ev.linked[data-status="wait"] { background: #fff7e3; }
+.calendar-board .log .ev.linked[data-status="wait"] .copy b { color: #774906; }
+.calendar-board .log .ev.linked[data-status="ok"] .ava { background: #c9eee6; color: #065958; }
+.calendar-board .log .ev.linked[data-status="wait"] .ava { background: #ffebba; color: #714203; }
+/* Reservamos espaço para seis pedidos para que as setas não mudem de posição na última página. */
+.calendar-board .log .agendaItems.paged { min-height: 342px; }
+/* Colocamos a contagem dos pedidos junto aos botões de mudar de página. */
+.calendar-board .pageControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  font-size: 12px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  font-weight: 520;
+  color: var(--sub);
+}
+.calendar-board .pageControls>div { display: flex; gap: 6px; }
+.calendar-board .pageControls .pageArrow {
+  width: 31px;
+  height: 31px;
+  background: white;
+  border-radius: 8px;
+  color: var(--deep);
+  border: 1px solid #cddfe0;
+}
+.calendar-board .pageArrow .ico { width: 15px; height: 15px; stroke-width: 2; }
+.calendar-board .pageArrow:disabled { background: #f5f8f8; border-color: #e6eeee; color: #a6b8bf; }
+.calendar-board .pageArrow:enabled:hover { color: var(--sea); border-color: #9fcfca; background: #f0faf8; }
+
+@media (pointer:coarse) {
+  .calendar-board .pageControls .pageArrow { width: 44px; height: 44px; }
+}
+
+@container coast (max-width:735px) {
+  .calendar-board .log .agendaItems.paged { min-height: 360px; }
+}
+
+@container coast (max-width:580px) {
+  .calendar-board .planner { --stripe-y: 4px; --stripe-h: 26px; }
+}
+
+@container coast (max-width:515px) or ((min-width:736px) and (max-width:815px)) {
+  .calendar-board .todayWord { display: none; }
+  .calendar-board .planner .day[aria-current=date] .num.now { padding: 0; box-shadow: 0 0 0 2px white,0 0 0 3px #84abae; }
+}
+
+@container coast (max-width:440px) {
+  .calendar-board .agendaTotals { padding-inline: 5px; }
+}
+.calendar-board .log .ev .copy { line-height: 1.3; letter-spacing: -.01em; }
+.calendar-board .log .ev .stamp { width: 33px; height: 37px; border-radius: 9px; }
+.calendar-board .log .ev .stamp b { font-size: 15px; }
+/* Cada estado tem um ícone e um texto para podermos distingui-lo sem depender da cor. */
+.calendar-board .statusTag {
+  display: inline-flex;
+  flex: none;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  min-height: 25px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  line-height: 1.16;
+  font-size: 11.5px;
+  font-weight: 625;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.calendar-board .statusTag.ok { color: #005d52; background: #daf4ec; }
+.calendar-board .statusTag.wait { color: #805008; background: #ffedc1; }
+.calendar-board .statusTag.hol { color: #a4412d; background: #ffede7; }
+.calendar-board .statusTag .ico { width: 14px; height: 14px; stroke-width: 2.1; }
+.calendar-board .log .statusTag { min-width: 91px; }
+.calendar-board .log .ev:focus-visible { outline-offset: 1px; border-radius: 6px; }
+
+/* Na semana pessoal, cada um dos sete dias tem o seu próprio botão. */
+.calendar-board .ownWeek { display: grid; grid-template-columns: repeat(var(--n),minmax(0,1fr)); gap: 5px; }
+.calendar-board .ownWeek .weekDay { border-radius: 11px; gap: 10px; box-shadow: none; padding-block: 16px; min-width: 0; }
+.calendar-board .ownWeek .weekDay.rest:not(:hover,[aria-pressed=true]) { background: #f1f5f5; color: #536c78; }
+.calendar-board .ownWeek .weekDay small { min-height: 25px; display: inline-flex; align-items: center; }
+/* Os detalhes e as ações do dia selecionado ficam por baixo da semana. */
+.calendar-board .ownDay { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 24px; padding: 0 3px; }
+.calendar-board .ownDay>div { margin-right: auto; display: grid; gap: 4px; }
+.calendar-board .ownDay h3 { font-size: 17px; }
+.calendar-board .ownDay p { color: var(--sub); }
+
+@container coast (min-width:736px) and (max-width:900px) {
+  .calendar-board .log .statusTag { min-width: 82px; padding-inline: 5px; gap: 4px; font-size: 11px; }
+  .calendar-board .log .ev .copy small { font-size: 11.5px; }
+}
+
+@container coast (max-width:850px) {
+  .calendar-board .ownWeek .statusTag { gap: 3px; padding: 4px 5px; font-size: 11px; }
+}
+
+/* Quando falta espaço, mantemos o ícone do estado e escondemos o texto no botão do dia. */
+@container coast (max-width:730px) {
+  .calendar-board .ownWeek .statusTag span { display: none; }
+  .calendar-board .ownWeek .weekDay small { display: none; }
+  .calendar-board .ownWeek .weekDay { min-height: 90px; justify-content: flex-start; padding: 11px 1px; gap: 7px; }
+  .calendar-board .ownWeek .weekDay .dayTitle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    position: relative;
+  }
+  .calendar-board .ownWeek .statusTag { border-radius: 50%; width: 24px; min-height: 24px; }
+  .calendar-board .ownDay { margin-top: 8px; }
+}
+
+/* No calendário partilhado, os números indicam quantas pessoas têm férias aprovadas ou pendentes. */
+.calendar-board .staffNums {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  position: absolute;
+  bottom: 7px;
+  inset-inline: 0;
+}
+.calendar-board .staffNums>span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 23px;
+  border-radius: 6px;
+  padding: 3px 6px;
+  font-size: 12px;
+  font-weight: 650;
+  color: #005d5a;
+  background: var(--mint);
+}
+.calendar-board .staffNums .awaiting { color: #624008; background: #ffedc5; }
+.calendar-board .staffNums .ico { width: 13px; height: 13px; stroke-width: 2; }
+.calendar-board .legendKey.pendingKey .ico { color: #996108; }
+.calendar-board .miniGrid .mixed:not(.now) { color: var(--ink); font-weight: 660; background: linear-gradient(135deg, var(--mint) 50%, var(--amber) 50%); }
+.calendar-board .weekView { font-variant-numeric: tabular-nums; }
+.calendar-board .weeklyTools h2 .rangeFull { display: inline; color: inherit; font-weight: inherit; letter-spacing: inherit; }
+.calendar-board .weeklyTools h2 .rangeBrief { display: none; color: inherit; font-weight: inherit; letter-spacing: inherit; }
+.calendar-board .weeklyTools h2 { font-size: clamp(20px,2.52cqw,26px); font-weight: 665; }
+.calendar-board .weeklyTools .seg button { min-height: 31px; }
+.calendar-board .weekSurface { border: 1px solid #d6e5e5; border-radius: 16px; overflow: hidden; }
+/* A primeira coluna mostra os colaboradores e as restantes mostram os dias da semana. */
+.calendar-board .weekBoard {
+  display: grid;
+  grid-template-columns: clamp(160px,22%,216px) repeat(var(--n),minmax(0,1fr));
+  position: relative;
+  isolation: isolate;
+}
+.calendar-board .whoHead,.calendar-board .weekDay {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 73px;
+  gap: 5px;
+  padding: 10px 4px;
+  background: #f6f9fa;
+  position: relative;
+}
+.calendar-board .whoHead { align-items: flex-start; padding-inline: clamp(12px,1.8cqw,20px); }
+.calendar-board .whoHead b { font-size: 14px; letter-spacing: -.025em; }
+.calendar-board .weekDay { box-shadow: inset 1px 0 #e5eded; gap: 4px; color: var(--ink); }
+.calendar-board .weekDay .dayTitle {
+  display: flex;
+  gap: 5px;
+  font-weight: 550;
+  font-size: 14px;
+  align-items: baseline;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+.calendar-board .weekDay .dayTitle b { font-size: 17px; font-weight: 685; }
+.calendar-board .weekDay small { font-size: 12px; font-weight: 475; }
+.calendar-board .weekDay.holiday { background: #fff0eb; color: #9b422f; }
+.calendar-board .weekDay.holiday small { color: #a24a32; }
+.calendar-board .weekDay:hover { background: #e2f4f0; color: #004e4f; }
+/* O botão do dia selecionado muda de cor para indicar que coluna estamos a consultar. */
+.calendar-board .weekDay[aria-pressed=true] { background: #0b3f50; color: #fff; box-shadow: none; }
+.calendar-board .weekDay[aria-pressed=true] small { color: #d7f5ef; }
+.calendar-board .weekDay[aria-pressed=true]:after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: calc(50% - 6px);
+  height: 12px;
+  width: 12px;
+  background: inherit;
+  transform: rotate(45deg);
+  z-index: 3;
+}
+/* Um ponto assinala a data de hoje no cabeçalho da semana. */
+.calendar-board .weekDay[aria-current=date] .dayTitle:after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  align-self: center;
+  border-radius: 50%;
+  background: #eda936;
+}
+/* Cada linha da semana identifica o colaborador e as datas das suas férias. */
+.calendar-board .weekName {
+  padding: 8px clamp(10px,1.65cqw,17px);
+  display: flex;
+  align-items: center;
+  min-height: 66px;
+  min-width: 0;
+  box-shadow: inset 0 1px var(--line);
+}
+.calendar-board .whoName { display: flex; align-items: center; gap: 10px; text-align: left; min-width: 0; }
+.calendar-board .whoName b { font-size: clamp(13px,1.41cqw,15px); font-weight: 635; letter-spacing: -.024em; line-height: 1.32; }
+.calendar-board .whoName small { margin-top: 3px; letter-spacing: 0; }
+.calendar-board .whoName .ava { font-size: 11px; width: 35px; height: 35px; }
+.calendar-board .whoName .tone0 { color: #584877; background: #eeeaf7; }
+.calendar-board .whoName .tone1 { color: #734936; background: #faeae3; }
+.calendar-board .whoName .tone2 { color: #355776; background: #dfedf7; }
+.calendar-board .whoName .tone3 { color: #00615e; background: #d8f1ec; }
+.calendar-board .weekBoard .slot {
+  align-self: stretch;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  box-shadow: inset 1px 0 #e9f0f0,inset 0 1px var(--line);
+  position: relative;
+}
+.calendar-board .weekBoard .slot.chosen { background: #eaf7f5; }
+.calendar-board .weekBoard .slot.leave:hover { background: #dff1ed; }
+/* Uma única faixa liga os dias consecutivos do mesmo pedido sem impedir o clique em cada dia. */
+.calendar-board .weekBoard .periodBar {
+  align-self: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  z-index: 1;
+  margin-inline: 7px;
+  height: 34px;
+  border-radius: 9px;
+  white-space: nowrap;
+  pointer-events: none;
+  position: relative;
+  font-size: 13px;
+  font-weight: 610;
+  line-height: 1.2;
+  letter-spacing: -.012em;
+  overflow: hidden;
+}
+.calendar-board .periodBar.ok { background: var(--ocean); color: white; }
+.calendar-board .periodBar.wait { background: #ffdf95; color: #60400b; }
+.calendar-board .periodBar.hot { filter: brightness(.92); }
+.calendar-board .periodBar .ico { width: 16px; height: 16px; stroke-width: 2; }
+/* Cada feriado ocupa uma coluna inteira da equipa. */
+.calendar-board .weekBoard .bankHoliday {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: 7px;
+  min-height: 55px;
+  box-shadow: inset 0 1px #f7ded6;
+  padding: 8px;
+  background: repeating-linear-gradient(130deg,#fff8f5,#fff8f5 6px,#fff2ed 6px,#fff2ed 8px);
+  color: #9e4931;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.33;
+  font-weight: 590;
+  overflow-wrap: anywhere;
+}
+.calendar-board .weekBoard .bankHoliday:is(:hover,.chosen) { background: #ffede5; }
+.calendar-board .weekBoard .bankHoliday .ico { width: 18px; height: 18px; }
+.calendar-board .weekBoard :is(.slot,.weekDay,.bankHoliday):focus-visible { z-index: 4; outline-offset: -3px; }
+/* Este botão mostra ou esconde as pessoas sem pedidos nesta semana. */
+.calendar-board .expandPeople {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px clamp(10px,1.8cqw,20px);
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--sea);
+  font-weight: 565;
+}
+.calendar-board .expandPeople .ico { width: 15px; height: 15px; stroke-width: 2; }
+.calendar-board .expandPeople:hover { background: #f1faf9; }
+.calendar-board .weekEmpty {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 32px 18px;
+  font-size: 13px;
+  color: var(--sub);
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+.calendar-board .weekEmpty .ico { color: var(--sea); width: 22px; height: 22px; }
+/* Abaixo da semana, agrupamos as ausências do dia escolhido por estado. */
+.calendar-board .dayBreakdown { margin: 24px 0 0; display: grid; grid-template-columns: 1.08fr 1fr 1fr; gap: 0; align-items: start; }
+.calendar-board .chosenDate { padding: 0 12px 0 3px; display: grid; gap: 4px; }
+.calendar-board .chosenDate b { font-size: clamp(15px,1.72cqw,18px); font-weight: 660; letter-spacing: -.036em; }
+.calendar-board .chosenDate small { font-size: 13px; color: #0c6966; font-weight: 580; }
+.calendar-board .roll { padding-inline: clamp(12px,2.4cqw,26px); border-left: 1px solid var(--line); min-width: 0; }
+.calendar-board .statusCap { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 630; letter-spacing: -.015em; }
+.calendar-board .statusCap.ok { color: #006763; }
+.calendar-board .statusCap.wait { color: #895706; }
+.calendar-board .statusCap .ico { width: 16px; height: 16px; stroke-width: 2; }
+.calendar-board .roll p { margin-top: 6px; font-size: 14px; line-height: 1.48; font-weight: 525; letter-spacing: -.015em; }
+.calendar-board .roll .quiet { font-weight: 450; color: #5a707d; }
+.calendar-board .roll.holidayName { grid-column: span 2; }
+.calendar-board .holidayName .statusCap { color: #a0422c; }
+.calendar-board .phoneAgenda { display: none; }
+.calendar-board .section .statusCap { padding: 3px 0 2px; }
+
+@container coast (max-width:855px) {
+  .calendar-board .weekDay .dayTitle { font-size: 13px; }
+  .calendar-board .weekDay small { font-size: 11.5px; }
+  .calendar-board .whoName { gap: 8px; }
+  .calendar-board .whoName .ava { width: 30px; height: 30px; }
+  .calendar-board .weekBoard .periodBar { margin-inline: 4px; font-size: 12px; gap: 4px; }
+  .calendar-board .periodBar .ico { width: 14px; height: 14px; }
+  .calendar-board .staffNums>span { gap: 2px; padding: 3px; }
+  .calendar-board .staffNums .ico { width: 12px; height: 12px; }
+}
+
+/* Quando a largura é reduzida, a agenda passa para baixo da grelha. */
+@container coast (max-width:735px) {
+  .calendar-board .layout { grid-template-columns: minmax(0,1fr); gap: 22px; }
+  .calendar-board .log .ev { min-height: 60px; }
+  .calendar-board .log .asideHeading { margin-bottom: 3px; }
+  .calendar-board .weeklyTools h2 { font-size: 20px; }
+  .calendar-board .weekBoard { grid-template-columns: 141px repeat(var(--n),minmax(0,1fr)); }
+  .calendar-board .weekName { padding-inline: 11px; }
+  .calendar-board .weekName .ava { display: none; }
+  .calendar-board .weekBoard .periodBar { margin-inline: 4px; font-size: 11.5px; gap: 3px; }
+  .calendar-board .weekBoard .bankHoliday { padding-inline: 4px; font-size: 11px; }
+  .calendar-board .weeklyTools h2 .yearPart { display: none; }
+  .calendar-board .weeklyTools h2 .rangeFull { display: none; }
+  .calendar-board .weeklyTools h2 .rangeBrief { display: inline; }
+  .calendar-board .roll p { font-size: 13px; }
+}
+
+/* No telemóvel, trocamos as linhas da equipa por uma lista dos pedidos da semana. */
+@container coast (max-width:660px) {
+  .calendar-board .weekView { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .calendar-board .weeklyTools { order: 1; margin-bottom: 0; }
+  .calendar-board .ownWeek { order: 2; }
+  .calendar-board .ownDay { order: 3; }
+  .calendar-board .weeklyTools .seg button { padding-inline: 9px; }
+  .calendar-board .weekSurface { display: contents; }
+  .calendar-board .weekBoard { order: 2; grid-template-columns: repeat(var(--n),minmax(0,1fr)); gap: 5px; }
+  .calendar-board .weekBoard>:not(.weekDay) { display: none; }
+  .calendar-board .weekBoard .weekDay { box-shadow: none; border-radius: 10px; padding: 8px 2px; min-height: 60px; }
+  .calendar-board .weekDay[aria-pressed=true]:after { display: none; }
+  .calendar-board .weekDay .dayTitle { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 12px; position: relative; }
+  .calendar-board .weekDay .dayTitle b { font-size: 18px; }
+  .calendar-board .weekDay[aria-current=date] .dayTitle:after { position: absolute; top: 3px; right: -8px; width: 5px; height: 5px; }
+  .calendar-board .weekDay small { display: none; }
+  .calendar-board .dayBreakdown { order: 3; grid-template-columns: 1fr 1fr; gap: 12px; margin: 2px 0 4px; }
+  .calendar-board .chosenDate { display: flex; align-items: center; justify-content: space-between; grid-column: 1/-1; padding-inline: 1px; }
+  .calendar-board .chosenDate b { font-size: 17px; }
+  .calendar-board .roll { padding-inline: 10px 1px; }
+  .calendar-board .roll:nth-child(2) { border: none; padding-left: 1px; }
+  .calendar-board .phoneAgenda { display: block; order: 4; border-top: 1px solid var(--line); padding-top: 16px; }
+  .calendar-board .phoneAgenda h3 { margin-bottom: 7px; }
+  .calendar-board .phoneLine {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    justify-content: space-between;
+    padding: 9px 5px;
+    width: 100%;
+    border-radius: 8px;
+  }
+  .calendar-board .phoneLine.shows { background: #eff8f6; }
+  .calendar-board .expandPeople { order: 5; padding-left: 0; }
+  .calendar-board .weekEmpty { order: 4; padding: 18px 4px; }
+}
+
+@container coast (max-width:565px) {
+  .calendar-board .weeklyTools .headActions { width: 100%; justify-content: space-between; }
+  .calendar-board .weeklyTools .headActions .monthTitle { margin-right: auto; gap: 3px; }
+  .calendar-board .weeklyTools .seg { width: 100%; }
+  .calendar-board .weeklyTools .seg button { flex: 1; }
+  .calendar-board .weeklyTools .monthTitle h2 { font-size: 18px; }
+  .calendar-board .weeklyTools .monthTitle .ico { width: 14px; }
+}
+
+@container coast (max-width:460px) {
+  .calendar-board .staffNums { gap: 2px; bottom: 5px; }
+  .calendar-board .staffNums>span { min-height: 19px; font-size: 11px; gap: 1px; padding: 2px 3px; }
+  .calendar-board .staffNums>span:not(:only-child) { padding: 2px 1px; flex-direction: column; min-width: 15px; }
+  .calendar-board .staffNums>span:not(:only-child) .ico { width: 10px; height: 10px; }
+}
+
+@container coast (min-width:736px) and (max-width:909px) {
+  .calendar-board .layout .seg button { padding-inline: 7px; }
+  .calendar-board .layout .headActions { gap: 4px; }
+}
+
+/* Os filtros permitem escolher o calendário, a equipa e o estado das férias. */
+.calendar-board .filterLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  margin: -11px 0 22px;
+}
+.calendar-board .filterLine .scopes { border: 0; margin: 0; align-self: stretch; }
+.calendar-board .personalTitle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+.calendar-board .personalTitle .ico { color: var(--sea); }
+.calendar-board .filterTools { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; min-width: 0; padding: 4px 0 9px; }
+.calendar-board .teamSelect {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  min-height: 35px;
+  padding: 5px 10px 5px 12px;
+  border: 1px solid #cbdcde;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 555;
+  max-width: min(250px, 100%);
+}
+.calendar-board .teamSelect .ico { width: 15px; height: 15px; stroke-width: 1.9; color: var(--sub); }
+.calendar-board .teamSelect .ico:last-of-type { margin-left: 3px; stroke-width: 2; }
+/* O seletor ocupa toda a área com o nome da equipa para facilitar o clique. */
+.calendar-board .teamSelect select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; }
+.calendar-board .teamSelect:hover { border-color: var(--sea); }
+.calendar-board .teamSelect:focus-within { outline: 2px solid var(--sea); outline-offset: 2px; }
+.calendar-board .teamSelect.activeTeam { color: var(--sea); border-color: #9fcfca; background: #f0faf8; font-weight: 620; }
+.calendar-board .activeTeam .ico { color: inherit; }
+/* O botão ativo indica se vemos todas as férias, apenas as aprovadas ou apenas as pendentes. */
+.calendar-board .statusFilter { display: inline-flex; align-items: stretch; gap: 2px; padding: 3px; border-radius: 10px; background: #edf3f3; }
+.calendar-board .statusFilter button {
+  padding: 5px 11px;
+  gap: 5px;
+  min-height: 29px;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 550;
+  color: #435e6c;
+  border-radius: 7px;
+}
+.calendar-board .statusFilter button:hover { background: #f8fbfb; color: var(--ink); }
+.calendar-board .statusFilter button[aria-pressed=true] {
+  color: var(--deep);
+  font-weight: 665;
+  background: white;
+  box-shadow: 0 1px 3px #072f4521,0 0 0 1px #0a405009;
+}
+.calendar-board .statusFilter .ico { width: 15px; height: 15px; stroke-width: 2; }
+.calendar-board .statusFilter [data-value=ok] .ico { color: var(--sea); }
+.calendar-board .statusFilter [data-value=wait] .ico { color: #9e6309; }
+.calendar-board .dayBreakdown.singleGroup .roll { grid-column: span 2; }
+
+@media (pointer:coarse) {
+  .calendar-board .filterTools :is(.statusFilter button,.teamSelect) { min-height: 44px; }
+}
+
+/* Damos uma linha própria aos filtros da empresa quando falta espaço. */
+@container coast (max-width:860px) {
+  .calendar-board .filterLine { margin-bottom: 18px; }
+  .calendar-board .companyLine .scopes { width: 100%; border-bottom: 1px solid var(--line); }
+  .calendar-board .companyLine .filterTools { width: 100%; justify-content: space-between; gap: 8px; padding: 2px 0 10px; }
+}
+
+@container coast (max-width:635px) {
+  .calendar-board .filterLine { gap: 6px 8px; }
+  .calendar-board .filterLine .scopes { width: 100%; border-bottom: 1px solid var(--line); }
+  .calendar-board .filterTools { width: 100%; }
+  .calendar-board .statusFilter { flex: 1; }
+  .calendar-board .statusFilter button { padding-inline: 7px; flex: 1 0 auto; font-size: 12px; }
+  .calendar-board .personalTitle { font-size: 13px; gap: 6px; min-height: 32px; }
+}
+
+@container coast (max-width:525px) {
+  .calendar-board .teamSelect { width: 100%; }
+  .calendar-board .teamSelect .ico:last-of-type { margin-left: auto; }
+  .calendar-board .statusFilter button { padding-inline: 5px; gap: 4px; }
+}
+
+@container coast (max-width:515px) {
+  .calendar-board .layout .headActions { width: 100%; justify-content: space-between; }
+  .calendar-board .layout .monthTitle { margin-right: auto; }
+  .calendar-board .layout .seg { width: 100%; }
+  .calendar-board .layout .seg button { flex: 1; }
+  .calendar-board .ownWeek { gap: 3px; }
+  .calendar-board .ownDay>div { width: 100%; }
+}
+
+@media (pointer:coarse) {
+  .calendar-board .tools .seg button { min-height: 44px; }
+}
+.calendar-board .teamSelect span { overflow: hidden; text-overflow: ellipsis; }
+.calendar-board select { cursor: pointer; }
+.calendar-board .sw.noted { background: var(--mint); }
+.calendar-board .section .info.warn { background: #fff0eb; color: #913b24; }
+/* Esta caixa permite escrever uma observação ao pedir férias. */
+.calendar-board textarea {
+  resize: vertical;
+  min-width: 0;
+  border-radius: 9px;
+  padding: 9px 11px;
+  background: white;
+  color: var(--ink);
+  border: 1px solid #c6d9db;
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 1.4;
+  font-family: inherit;
+}
+.calendar-board .section h2 { overflow-wrap: anywhere; }
+.calendar-board .planner .outside .todayWord { display: none; }
+.calendar-board .expandPeople[aria-expanded=true] .ico { transform: rotate(180deg); }
+.calendar-board .guide span { overflow-wrap: anywhere; }
+.calendar-board .planner .ribbon { overflow: hidden; }
+.calendar-board .planner .ribbon > span { overflow: hidden; text-overflow: ellipsis; }
+
+/* Aumentamos a altura dos dias e dos pedidos quando há mais espaço na página. */
+@container coast (min-width: 1050px) {
+  .calendar-board .planner { --pitch: clamp(72px, 6.35cqw, 82px); }
+  .calendar-board .planner .dow, .calendar-board .legend, .calendar-board .statusFilter button,
+  .calendar-board .teamSelect, .calendar-board .tools .seg button, .calendar-board .today,
+  .calendar-board .agendaTotals, .calendar-board .log .ev .copy small,
+  .calendar-board .section .recap .between, .calendar-board .weekDay small {
+    font-size: 14px;
+  }
+  .calendar-board .scopes button, .calendar-board .personalTitle,
+  .calendar-board .log .ev .copy b, .calendar-board .weekBoard .whoName b {
+    font-size: 16px;
+  }
+  .calendar-board .log .statusTag, .calendar-board .pageControls, .calendar-board .section label,
+  .calendar-board .planner .ribbon, .calendar-board .staffNums > span {
+    font-size: 13px;
+  }
+  .calendar-board .log .ev { min-height: 66px; }
+  .calendar-board .log .ev .ava { width: 38px; height: 38px; font-size: 12px; }
+  .calendar-board .log .agendaItems.paged { min-height: 396px; }
+  .calendar-board .planner .ribbon { bottom: 10px; min-height: 26px; }
+  .calendar-board .planner .ribbon.one { font-size: 12px; }
+  .calendar-board .tools .seg button { padding: 6px 16px; }
+  .calendar-board .miniGrid span { height: 27px; font-size: 14px; }
+}
+/* Se a faixa for curta, usamos o ícone para o texto não sair da célula. */
+@container coast (max-width: 925px) {
+  .calendar-board .planner .ribbon.one > span, .calendar-board .ribbon .ext { display: none; }
+  .calendar-board .planner .ribbon.one .ico { display: block; }
+}
+@container coast (max-width: 515px) {
+  .calendar-board .headActions, .calendar-board .tools .seg { width: 100%; }
+  .calendar-board .tools .seg button { flex: 1; }
+  .calendar-board .headActions { justify-content: space-between; }
+  .calendar-board .teamSelect { max-width: 100%; }
+  .calendar-board input, .calendar-board textarea { font-size: 16px; }
+}

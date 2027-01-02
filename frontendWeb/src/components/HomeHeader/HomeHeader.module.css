@@ -1,0 +1,144 @@
+/* Escurecemos a imagem da lagoa atrás do texto para facilitar a leitura. */
+.coast {
+  --focus-color: white;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(24.25rem, min(42.6vw, 58svh), 34rem);
+  border-radius: clamp(1.25rem, 2.1vw, 2rem);
+  color: white;
+  background:
+    linear-gradient(90deg, #002036bf, #0029393b 53%, transparent 84%),
+    linear-gradient(0deg, #00273e69, transparent 58%),
+    #055e6b url("../../assets/images/lagoa-header.webp") center 52% / cover no-repeat;
+}
+
+/* Separamos a saudação e o cartão do assistente em duas colunas. */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(20rem, 35vw, 28.5rem);
+  align-items: end;
+  flex: 1;
+  gap: 3vw;
+  padding-block: 1.75rem clamp(2.125rem, 3.2vw, 3rem);
+}
+
+.welcome {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.greeting,
+.welcome p {
+  margin: 0;
+  font-size: clamp(0.875rem, 1.44vw, 1.0625rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.45;
+}
+
+/* O tamanho do título acompanha a largura do ecrã. */
+.welcome h1 {
+  margin: 0.6rem 0 0;
+  font-size: clamp(2.375rem, 5.72vw, 5rem);
+  letter-spacing: -0.06em;
+  line-height: 1.085;
+  font-weight: 510;
+}
+
+.welcome h1 span {
+  display: block;
+  margin-top: 0.04em;
+}
+
+/* Usamos itálico para destacar o número de dias, pedidos ou pessoas. */
+.welcome em {
+  display: inline-block;
+  position: relative;
+  font: italic 1.16em/1.065 Georgia, "Times New Roman", serif;
+  margin: 0 0.04em;
+  letter-spacing: -0.052em;
+  white-space: nowrap;
+  color: #c1fff0;
+}
+
+/* Desenhamos a linha amarela por baixo da parte do título que está em destaque. */
+.welcome em::after {
+  content: "";
+  position: absolute;
+  inset: auto -0.025em -0.16em 0.01em;
+  height: 0.15em;
+  border-top: 0.075em solid #f2a72f;
+  border-radius: 68% 63% 0 0;
+  transform: rotate(-2.2deg);
+}
+
+.welcome p {
+  margin-top: 0.875rem;
+  font-weight: 460;
+  font-size: clamp(0.875rem, 1.36vw, 1rem);
+}
+
+/* Alinhamos o botão de marcar férias com o saldo pessoal. */
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin-top: clamp(1.5rem, 2.15vw, 2rem);
+}
+
+.actions .book {
+  padding: 0.75rem 1.35rem;
+  color: var(--color-navy);
+  background: white;
+  font-size: clamp(0.875rem, 1.25vw, 1rem);
+}
+
+.actions .book:hover { background: #e6fbf7; }
+
+.personal { font-size: 0.9375rem; }
+
+/* Este botão permite tentar novamente quando a consulta do saldo falha. */
+.retry {
+  padding: 0;
+  border: none;
+  background: none;
+  color: white;
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+/* Reduzimos a altura do cabeçalho quando há pouco espaço na vertical. */
+@media (min-width: 62rem) and (max-height: 52rem) {
+  .coast { min-height: clamp(23rem, 54svh, 27rem); }
+  .intro { padding-block: 1rem 1.75rem; }
+  .welcome h1 { font-size: clamp(3.25rem, 7.8svh, 4.25rem); }
+  .actions { margin-top: 1.25rem; }
+}
+
+/* Ajustamos o espaço das duas colunas para os ecrãs de tamanho intermédio. */
+@media (max-width: 53rem) {
+  .intro { grid-template-columns: minmax(0, 1fr) 46%; }
+  .welcome h1 { font-size: 5.25vw; }
+  .actions { column-gap: 0.75rem; }
+  .actions .book { padding-inline: 0.875rem; }
+  .personal { font-size: 0.8125rem; }
+}
+
+/* No telemóvel, o cartão do assistente passa para baixo da saudação. */
+@media (max-width: 44rem) {
+  .coast { background-position: center, center, 66% center; }
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 1.625rem; padding-block: 2rem 1.25rem; }
+  .welcome h1 { font-size: clamp(1.875rem, 9.5vw, 3rem); }
+  .greeting time { display: inline-block; }
+  .actions { margin-top: 1.25rem; }
+}
+
+/* Animamos a entrada da saudação quando o utilizador permite movimento. */
+@media (prefers-reduced-motion: no-preference) {
+  .welcome { animation: arrive 360ms ease-out backwards; }
+  @keyframes arrive {
+    from { opacity: 0; transform: translateY(5px); }
+  }
+}

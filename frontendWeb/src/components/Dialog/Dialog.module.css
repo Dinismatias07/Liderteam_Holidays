@@ -1,0 +1,118 @@
+/* Ajustamos o tamanho da janela ao espaço disponível no ecrã. */
+.dialog {
+  --focus-color: var(--color-brand);
+  width: min(33rem, 100% - 1.5rem);
+  max-width: none;
+  max-height: 90dvh;
+  padding: clamp(1.125rem, 4vw, 2rem);
+  border: none;
+  border-radius: 1.25rem;
+  color: var(--color-text);
+  background: white;
+  box-shadow: 0 20px 70px #00333e30;
+  /* Ao percorrer o conteúdo da janela, evitamos que a página de fundo também se desloque. */
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+/* Escurecemos e desfocamos a página enquanto a janela está aberta. */
+.dialog::backdrop { background: #0027369e; backdrop-filter: blur(5px); }
+.top, .actions, .row, .message {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+/* O título fica à esquerda e o botão de fechar à direita. */
+.top {
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.top h2 {
+  flex: 1;
+  margin: 0;
+  font-size: clamp(1.2rem, 4vw, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+/* Reservamos uma área própria para o botão de fechar. */
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.4rem;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: none;
+}
+.icon svg {
+  width: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon:hover { background: #f0f8f7; }
+/* Permitir a mudança de linha evita que as ações saiam da janela. */
+.actions, .message { flex-wrap: wrap; }
+.actions { justify-content: flex-end; margin-top: 1.375rem; }
+.dialog p { margin: 0.75rem 0; }
+.dialog h3 { margin: 1.25rem 0 0.375rem; font-size: 1rem; letter-spacing: -0.02em; }
+.note, .message, .row small { color: var(--color-muted); font-size: 0.875rem; }
+.message { justify-content: center; padding: 1rem 0; }
+/* Os campos do formulário ficam uns por baixo dos outros. */
+.form { display: grid; gap: 1rem; min-width: 0; padding: 0; border: 0; margin: 0; }
+.form label { display: grid; gap: 0.4rem; min-width: 0; font-size: 0.875rem; font-weight: 590; }
+/* Os campos de data e de texto usam os mesmos contornos e tamanho de letra. */
+.dialog input, .dialog textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.875rem;
+  background: white;
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--radius-control);
+  border: 1px solid #bececf;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 440;
+}
+.dialog textarea { resize: vertical; }
+/* Este fundo destaca o resumo dos dados do pedido. */
+.highlight { background: #edf8f6; color: #105455; padding: 0.875rem 1rem; border-radius: var(--radius-control); }
+.highlight p { margin: 0.25rem 0; }
+/* Separamos as linhas com os dados de cada dia da semana. */
+.row {
+  width: 100%;
+  text-align: left;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 0.9375rem 0.25rem;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  background: transparent;
+  color: inherit;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.row > span:first-child { flex: 1 1 12rem; min-width: 0; }
+.row small { display: block; margin-top: 0.15rem; }
+.row strong { font-weight: 600; }
+/* A cor vermelha identifica a ação de rejeitar o pedido. */
+.dialog .danger { color: #97371e; background: #fff1ed; }
+.dialog .danger:enabled:hover { background: #ffe3d9; }
+.dialog button:disabled { cursor: default; }
+/* Nos telemóveis, os botões aproveitam a largura disponível. */
+@media (max-width: 30rem) {
+  .actions > button { flex: 1 1 auto; justify-content: center; }
+}
+/* Animamos a abertura da janela quando o utilizador permite movimento. */
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] { animation: enter 160ms ease-out; }
+  @keyframes enter { from { opacity: 0; transform: translateY(5px); } }
+}

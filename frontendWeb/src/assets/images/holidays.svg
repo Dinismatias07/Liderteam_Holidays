@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="#087e82">
+  <!-- Este sol faz parte do símbolo usado no portal e no separador do navegador. -->
+  <path d="M9 24a13 13 0 0 1 26 0c-5.8 2-9.4 1.8-14.2 0S13 22.4 9 24Z"/>
+  <!-- Os raios do sol e as ondas usam a mesma cor e espessura de linha. -->
+  <g fill="none" stroke="#087e82" stroke-width="3.3" stroke-linecap="round">
+    <path d="M22 3v3.5M11.5 5.9l1.8 3M32.5 5.9l-1.8 3M3.9 13.5l3 1.8M40.1 13.5l-3 1.8"/>
+    <path d="M3 30c6.3-3.1 12.3-3.1 19 0s12.7 3.1 19 0M6 37c5.1-2.2 10.1-2 16 .7s10.9 2.9 16 .7"/>
+  </g>
+</svg>
